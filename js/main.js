@@ -716,9 +716,9 @@
       group.forEach(function (item, i) {
         var t = el('button', 'lightbox__thumb');
         t.type = 'button';
-        t.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + group.length);
+        t.setAttribute('aria-label', (item.video ? 'Video ' : 'Photo ') + (i + 1) + ' of ' + group.length);
         var timg = el('img');
-        timg.src = item.src;
+        timg.src = item.thumb || item.src;
         timg.alt = '';
         t.appendChild(timg);
         t.addEventListener('click', function () { index = i; render(); });
@@ -756,6 +756,9 @@
     document.querySelectorAll('.gallery__grid').forEach(function (grid) {
       var items = [].map.call(grid.querySelectorAll('.gallery__item'), function (node) {
         var img = node.querySelector('img');
+        if (node.dataset.video) {
+          return { video: true, src: node.dataset.video, poster: img && img.src, thumb: img && img.src };
+        }
         return { src: node.dataset.full || (img && img.src), alt: img ? img.alt : '' };
       });
       grid.querySelectorAll('.gallery__item').forEach(function (node, i) {

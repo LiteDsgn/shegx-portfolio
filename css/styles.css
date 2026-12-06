@@ -901,8 +901,8 @@ section { scroll-margin-top: var(--header-offset); }
   border: 2px solid var(--ink);
 }
 
-/* Portrait exception: the captain photo's armband sits low in the frame, so a
-   wide 260px crop can never show it. Let this one keep a taller 4/5 crop. */
+/* Portrait exception: for portrait shots (the captain's armband, the coaching
+   team talk) a wide 260px crop loses the subject, so keep a taller 4/5 crop. */
 .journey-step__media--portrait img {
   height: auto;
   aspect-ratio: 4 / 5;
@@ -1719,6 +1719,33 @@ section { scroll-margin-top: var(--header-offset); }
 .gallery__item:hover::after,
 .gallery__item:focus-visible::after { opacity: 1; transform: translateY(0); }
 
+/* Uncropped variant: each tile keeps its media's own aspect ratio. The column
+   weights (allowing for the polaroid frame padding) make two 3:4 photos and a
+   16:9 video tile render at the same height. */
+.gallery__grid--fit {
+  grid-template-columns: 3fr 3fr 6.65fr;
+  align-items: start;
+}
+.gallery__grid--fit .gallery__item img {
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+.gallery__grid--fit .gallery__item--video img { aspect-ratio: 16 / 9; }
+
+.gallery__item--video::after {
+  content: "\25B6  Play";
+  right: auto;
+  bottom: auto;
+  top: 50%;
+  left: 50%;
+  font-size: 13px;
+  padding: 10px 16px;
+  opacity: 1;
+  transform: translate(-50%, -80%);
+}
+.gallery__item--video:hover::after,
+.gallery__item--video:focus-visible::after { transform: translate(-50%, -80%) scale(1.06); }
+
 /* ---------- Collage accents: scribbles, doodles, torn edges ---------- */
 .scribble-circle { position: relative; display: inline-block; }
 .scribble-circle svg {
@@ -1939,6 +1966,8 @@ section { scroll-margin-top: var(--header-offset); }
   .fit__tabs button { flex: none; border: none; padding: 16px 18px; }
   .fit__tabs button:hover { padding-left: 18px; }
   .brands__grid { grid-template-columns: 1fr 1fr; }
+  .gallery__grid--fit { grid-template-columns: 1fr 1fr; }
+  .gallery__grid--fit .gallery__item--video { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {
